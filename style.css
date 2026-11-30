@@ -139,7 +139,7 @@ a {
       rgba(247, 249, 242, 0.4) 55%,
       rgba(247, 249, 242, 0.03) 100%
     ),
-    url("../alpha-FASHION/PIC-clothe/shop.jpg") center 45% / cover;
+    url("pic-clothe/shop.jpg") center 45% / cover;
   transition: background-image 0.4s ease;
 }
 .hero-content {
