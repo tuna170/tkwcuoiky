@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trịnh Hồng Ngọc | Portfolio</title>
+    <link rel="stylesheet" href="mefile.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="aurora-bg">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+
+    <main class="glass-container">
+      <aside class="profile-panel">
+        <div class="avatar-ring">
+          <img
+            src="picture2/anh_profile.jpg"
+            alt="Trịnh Hồng Ngọc"
+            id="profileAvatar"
+            class="avatar-img"
+          />
+        </div>
+
+        <span class="major-badge">Công nghệ Thông tin</span>
+        <h1>Trịnh Hồng Ngọc</h1>
+        <p class="university">Sinh viên Trường Đại học Bình Dương</p>
+
+        <p class="short-bio">
+          Đam mê lập trình web, thiết kế giao diện trực quan và xây dựng các
+          giải pháp phần mềm hữu ích.
+        </p>
+
+        <div class="quick-info">
+          <div><strong>Trường:</strong> Đại học Bình Dương (BDU)</div>
+          <div><strong>Ngành:</strong> Công nghệ Thông tin</div>
+          <div>
+            <strong>Mục tiêu:</strong> Thực tập sinh Lập trình Web / Phần mềm
+          </div>
+        </div>
+
+        <a href="#contact" class="btn-gradient" onclick="switchTab('contact')"
+          >liên hệ</a
+        >
+      </aside>
+
+      <section class="content-panel">
+        <nav class="tab-bar">
+          <button class="tab-btn active" data-tab="about">Giới thiệu</button>
+          <button class="tab-btn" data-tab="skills">Kỹ năng</button>
+          <button class="tab-btn" data-tab="projects">Dự án</button>
+          <button class="tab-btn" data-tab="contact">Liên hệ</button>
+        </nav>
+
+        <div id="about" class="tab-content active">
+          <h2>Xin chào, tôi là Trịnh Hồng Ngọc 👋</h2>
+          <p>
+            Tôi hiện là sinh viên chuyên ngành
+            <strong>Công nghệ Thông tin</strong> tại
+            <strong>Trường Đại học Bình Dương</strong>. Trong quá trình học tập,
+            tôi luôn chủ động rèn luyện tư duy lập trình thông qua các đồ án môn
+            học và tự xây dựng sản phẩm web cá nhân.
+          </p>
+          <div class="highlight-grid">
+            <div class="glass-box">
+              <h3>🎓 Học vấn</h3>
+              <p><strong>Trường Đại học Bình Dương</strong></p>
+              <p class="muted">Chuyên ngành: Công nghệ Thông tin</p>
+            </div>
+            <div class="glass-box">
+              <h3>💡 Định hướng</h3>
+              <p><strong>Frontend & Fullstack Web</strong></p>
+              <p class="muted">Tập trung vào HTML, CSS, JS và Cơ sở dữ liệu</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="skills" class="tab-content">
+          <h2>Kỹ năng chuyên môn</h2>
+          <div class="skill-group">
+            <h4>Phát triển Giao diện (Frontend)</h4>
+            <div class="chip-list">
+              <span>HTML5</span>
+              <span>CSS3 / Flexbox / Grid</span>
+              <span>JavaScript (ES6+)</span>
+              <span>Responsive Web Design</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Ngôn ngữ Lập trình & Cơ sở dữ liệu</h4>
+            <div class="chip-list">
+              <span>C / C++</span>
+              <span>Java</span>
+              <span>Python</span>
+              <span>SQL Server</span>
+              <span>MySQL</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Công cụ Hỗ trợ</h4>
+            <div class="chip-list">
+              <span>Git & GitHub</span>
+              <span>Visual Studio Code</span>
+              <span>Figma cơ bản</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects" class="tab-content">
+          <h2>Dự án học tập tiêu biểu</h2>
+          <div class="project-cards">
+            <article class="glass-box">
+              <div class="proj-top">
+                <h3>Website Portfolio Cá Nhân</h3>
+                <span>HTML • CSS • JS</span>
+              </div>
+              <p>
+                Thiết kế giao diện hồ sơ cá nhân phong cách Glassmorphism, hỗ
+                trợ chuyển đổi tab mượt mà và tối ưu trên di động.
+              </p>
+            </article>
+            <article class="glass-box">
+              <div class="proj-top">
+                <h3>Hệ thống Quản lý Sinh viên</h3>
+                <span>Java • SQL Server</span>
+              </div>
+              <p>
+                Ứng dụng quản lý hồ sơ, tra cứu điểm học phần và thống kê kết
+                quả học tập cho sinh viên.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div id="contact" class="tab-content">
+          <h2>Gửi lời nhắn cho mình</h2>
+          <form id="glassForm" class="glass-form">
+            <input
+              type="text"
+              id="senderName"
+              placeholder="Tên của bạn"
+              required
+            />
+            <input
+              type="email"
+              id="senderEmail"
+              placeholder="Email của bạn"
+              required
+            />
+            <textarea
+              id="senderMsg"
+              rows="4"
+              placeholder="Nội dung lời nhắn..."
+              required
+            ></textarea>
+            <button type="submit" class="btn-gradient">Gửi tin nhắn</button>
+            <p id="formNotice" class="notice"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const avatarImg = document.getElementById("profileAvatar");
+      avatarImg.onerror = function () {
+        this.src =
+          "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='100%' height='100%' fill='%23fef3c7'/><circle cx='150' cy='115' r='52' fill='%23d97706'/><path d='M65 265 C65 200, 235 200, 235 265' fill='%23d97706'/><text x='150' y='288' font-family='sans-serif' font-size='13' fill='%2378350f' text-anchor='middle'>avatar</text></svg>";
+      };
+
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      function switchTab(tabId) {
+        tabBtns.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabId);
+        });
+        tabContents.forEach((content) => {
+          content.classList.toggle("active", content.id === tabId);
+        });
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document
+        .getElementById("glassForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("senderName").value;
+          document.getElementById("formNotice").textContent =
+            `Cảm ơn ${name} ! tin nhắn của bạn đã được gửi tôi sẽ phản hồi lại bạn sau.`;
+          this.reset();
+        });
+    </script>
+  <div class="profile-nav-bar" role="navigation" aria-label="Chuyển hồ sơ">
+  <a href="../../index.html" class="profile-nav-btn profile-nav-home" title="Về trang chủ ALPHA FASHION"><span class="ico">🏠</span><span class="lbl">Trang chủ</span></a>
+  <a href="../Lạc/Profile.html" class="profile-nav-btn" title="Hồ sơ trước"><span class="ico">❮</span><span class="lbl">Hồ sơ trước</span></a>
+  <span class="profile-nav-count">5/5</span>
+  <a href="../M_Hung/file.html" class="profile-nav-btn" title="Hồ sơ kế tiếp"><span class="lbl">Hồ sơ kế tiếp</span><span class="ico">❯</span></a>
+</div>
+</body>
+</html>

@@ -2071,7 +2071,7 @@
       function imgFail(img) {
         img.onerror = null;
         const svg =
-          "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#e9f3ed'/><stop offset='1' stop-color='#b9d9c5'/></linearGradient></defs><rect width='300' height='400' fill='url(#g)'/><text x='150' y='205' font-family='Georgia,serif' font-size='72' text-anchor='middle' fill='#075b3c'>A</text><text x='150' y='245' font-family='Arial' font-size='15' font-weight='bold' text-anchor='middle' fill='#075b3c'>ALPHA FASHION</text></svg>";
+          "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#e9f3ed'/><stop offset='1' stop-color='#b9d9c5'/></linearGradient></defs><rect width='300' height='400' fill='url(#g)'/><text x='150' y='205' font-family='Times New Roman,serif' font-size='72' text-anchor='middle' fill='#075b3c'>A</text><text x='150' y='245' font-family='Arial' font-size='15' font-weight='bold' text-anchor='middle' fill='#075b3c'>ALPHA FASHION</text></svg>";
         img.src = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
       }
 
@@ -2120,7 +2120,7 @@ ${CATEGORIES.map((c) => `<a class="category-item ${FILE === c.file ? "active" : 
 
         const bottom = `<footer>
 <div class="footer-grid">
-<div><h3>ALPHA FASHION.</h3><p>Thời trang hiện đại, phong cách riêng. Chúng tôi mang đến những sản phẩm chất lượng và trải nghiệm mua sắm tốt nhất.</p></div>
+<div><h3>ALPHA FASHION.</h3><p>Thời trang hiện đại, phong cách riêng. Chúng tôi mang đến những sản phẩm chất lượng và trải nghiệm mua sắm tốt nhất.</p><a class="footer-portfolio" href="Profile_canhannhom/Ngọc/mefile.html">👤 Xem Portfolio nhóm →</a></div>
 <div><h3>Về chúng tôi</h3><a href="index.html">Giới thiệu</a><a href="san-pham.html">Sản phẩm</a><a href="bo-suu-tap.html">Bộ sưu tập</a></div>
 <div><h3>Hỗ trợ</h3><a href="gio-hang.html#checkout">Hướng dẫn mua hàng</a><a href="gio-hang.html#checkout">Chính sách đổi trả</a><a href="gio-hang.html#checkout">Thanh toán</a></div>
 <div><h3>Liên hệ</h3><p>Hotline: 1900 0000</p><p>Email: support@alphafashion.vn</p><p>Thời gian: 8:00 - 22:00</p></div>
@@ -2290,7 +2290,8 @@ ${CATEGORIES.map((c) => `<a class="category-item ${FILE === c.file ? "active" : 
         const pct = Math.min(96, 18 + Math.round(p.sold / 30));
         return `<div class="p-card" id="${prefix}-${p.id}">
 <div class="p-img">
-<img src="${p.img}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="imgFail(this)">
+<img class="p-bg" src="${p.img}" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+<img class="p-main" src="${p.img}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="imgFail(this)">
 <div class="tags">${p.isNew ? '<span class="tag-new">NEW</span>' : ""}${p.old ? '<span class="sale-tag">SALE</span>' : ""}</div>
 <button type="button" class="heart ${fav ? "active" : ""}" data-heart="${p.id}" onclick="toggleFavorite('${p.id}')">♥</button>
 </div>
@@ -2302,6 +2303,14 @@ ${CATEGORIES.map((c) => `<a class="category-item ${FILE === c.file ? "active" : 
 <button type="button" class="add-cart" onclick="addCart('${p.id}')">THÊM VÀO GIỎ</button>
 </div>
 </div>`;
+      }
+      /* Ghim lên đầu: sản phẩm NEW trước, rồi tới SALE, còn lại giữ nguyên thứ tự */
+      function pinFirst(list) {
+        const rank = (p) => (p.isNew ? 0 : p.old > 0 ? 1 : 2);
+        return list
+          .map((p, i) => [p, i])
+          .sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1])
+          .map((x) => x[0]);
       }
       function gridHTML(list, prefix) {
         const favs = read("alpha_favorites", []);
@@ -2329,7 +2338,7 @@ ${CATEGORIES.map((c) => `<a class="category-item ${FILE === c.file ? "active" : 
 <div class="crumb">${crumb}</div>
 <h1>${title}</h1>
 <p>${desc}</p>
-${count ? `<span class="count-chip">${count} sản phẩm</span>` : ""}
+${count ? `<span class="count-chip">Hiện đang có ${count} sản phẩm</span>` : ""}
 ${emoji ? `<div class="big-emoji">${emoji}</div>` : ""}
 </div>`;
       }
@@ -2401,9 +2410,9 @@ ${seeMoreHTML("khuyen-mai.html")}
             ],
             c.list.length,
           ) +
-          gridHTML(c.list.slice(0, 10), "p") +
+          gridHTML(pinFirst(c.list).slice(0, 10), "p") +
           promoBand() +
-          gridHTML(c.list.slice(10), "p");
+          gridHTML(pinFirst(c.list).slice(10), "p");
       }
 
       function renderAllCategories() {
@@ -2449,9 +2458,9 @@ ${seeMoreHTML("khuyen-mai.html")}
             c.list.length,
             c.emoji,
           ) +
-          gridHTML(c.list.slice(0, 5), "p") +
+          gridHTML(pinFirst(c.list).slice(0, 5), "p") +
           promoBand() +
-          gridHTML(c.list.slice(5), "p") +
+          gridHTML(pinFirst(c.list).slice(5), "p") +
           `<h2 class="coll-title">BỘ SƯU TẬP KHÁC</h2><div class="coll-grid three">${others.map(collTileHTML).join("")}</div>`;
       }
 
@@ -2466,7 +2475,7 @@ ${seeMoreHTML("khuyen-mai.html")}
           ) + gridHTML(list, "p");
       }
       function renderSale() {
-        const list = ALL.filter((p) => p.old > 0);
+        const list = pinFirst(ALL.filter((p) => p.old > 0));
         $("pageMain").innerHTML =
           pageBanner(
             "KHUYẾN MÃI",
@@ -2611,17 +2620,80 @@ ${seeMoreHTML("khuyen-mai.html")}
           image: "pic-clothe/tr.jpg",
         },
       ];
+      /* ===== BANNER TRANG CHỦ: trượt ngang từ ảnh này sang ảnh khác ===== */
+      const HERO_GRADIENT =
+        "linear-gradient(90deg,rgba(247,249,242,.98) 0%,rgba(247,249,242,.94) 27%,rgba(247,249,242,.4) 55%,rgba(247,249,242,.03) 100%)";
       let bannerIndex = 0;
+      let heroBusy = false;
+      let heroTimer = null;
+      function makeHeroSlide(b) {
+        const s = document.createElement("div");
+        s.className = "hero-slide";
+        s.style.backgroundImage = HERO_GRADIENT + ',url("' + b.image + '")';
+        return s;
+      }
+      function initHero() {
+        const hero = document.querySelector(".hero");
+        if (!hero) return;
+        const first = makeHeroSlide(banners[0]);
+        first.classList.add("current");
+        hero.insertBefore(first, hero.firstChild);
+        startHeroTimer();
+      }
+      function startHeroTimer() {
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => {
+          if (!document.hidden) goBanner(1);
+        }, 5500);
+      }
       function changeBanner(n) {
+        goBanner(n);
+        startHeroTimer();
+      }
+      function goBanner(n) {
+        const hero = document.querySelector(".hero");
+        if (!hero || heroBusy) return;
+        const old = hero.querySelector(".hero-slide.current");
+        if (!old) return;
+        heroBusy = true;
+        const dir = n >= 0 ? 1 : -1;
         bannerIndex = (bannerIndex + n + banners.length) % banners.length;
         const b = banners[bannerIndex];
-        $("heroLabel").textContent = b.label;
-        $("heroTitle").innerHTML = b.title + " <span>" + b.span + "</span>";
-        $("heroDesc").textContent = b.desc;
-        document.querySelector(".hero").style.backgroundImage =
-          'linear-gradient(90deg,rgba(247,249,242,.98) 0%,rgba(247,249,242,.94) 27%,rgba(247,249,242,.4) 55%,rgba(247,249,242,.03) 100%),url("' +
-          b.image +
-          '")';
+
+        /* ảnh mới trượt vào từ bên cạnh, ảnh cũ trượt ra phía đối diện */
+        const next = makeHeroSlide(b);
+        next.style.transform = "translateX(" + dir * 100 + "%)";
+        hero.insertBefore(next, hero.firstChild);
+        void next.offsetWidth;
+        const ease = "transform .8s cubic-bezier(.65,0,.35,1)";
+        next.style.transition = ease;
+        old.style.transition = ease;
+        next.style.transform = "translateX(0)";
+        old.style.transform = "translateX(" + -dir * 100 + "%)";
+
+        /* chữ: mờ đi rồi trượt vào theo cùng hướng */
+        const content = hero.querySelector(".hero-content");
+        content.style.transition = "opacity .3s ease, transform .3s ease";
+        content.style.opacity = "0";
+        content.style.transform = "translateX(" + -dir * 40 + "px)";
+        setTimeout(() => {
+          $("heroLabel").textContent = b.label;
+          $("heroTitle").innerHTML = b.title + " <span>" + b.span + "</span>";
+          $("heroDesc").textContent = b.desc;
+          content.style.transition = "none";
+          content.style.transform = "translateX(" + dir * 40 + "px)";
+          void content.offsetWidth;
+          content.style.transition = "opacity .45s ease, transform .45s ease";
+          content.style.opacity = "1";
+          content.style.transform = "translateX(0)";
+        }, 320);
+
+        setTimeout(() => {
+          old.remove();
+          next.classList.add("current");
+          next.style.transition = "";
+          heroBusy = false;
+        }, 850);
       }
 
       let registerMode = false;
@@ -2987,6 +3059,7 @@ ${order.items.map((i) => `<div class="receipt-line"><span>${escapeHTML(i.name)} 
       }
 
       buildShell();
+      initHero();
       initSearch();
       initAccountForm();
       $("chatForm").addEventListener("submit", function (e) {
