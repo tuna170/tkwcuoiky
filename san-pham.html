@@ -2255,7 +2255,6 @@ ${CATEGORIES.map((c) => `<a class="category-item ${FILE === c.file ? "active" : 
 </div>
 </div>`;
       }
-      /* Ghim lên đầu: sản phẩm NEW trước, rồi tới SALE, còn lại giữ nguyên thứ tự */
       function pinFirst(list) {
         const rank = (p) => (p.isNew ? 0 : p.old > 0 ? 1 : 2);
         return list
@@ -2571,7 +2570,6 @@ ${seeMoreHTML("khuyen-mai.html")}
           image: "pic-clothe/tr.jpg",
         },
       ];
-      /* ===== BANNER TRANG CHỦ: trượt ngang từ ảnh này sang ảnh khác ===== */
       const HERO_GRADIENT =
         "linear-gradient(90deg,rgba(247,249,242,.98) 0%,rgba(247,249,242,.94) 27%,rgba(247,249,242,.4) 55%,rgba(247,249,242,.03) 100%)";
       let bannerIndex = 0;
@@ -2611,7 +2609,6 @@ ${seeMoreHTML("khuyen-mai.html")}
         bannerIndex = (bannerIndex + n + banners.length) % banners.length;
         const b = banners[bannerIndex];
 
-        /* ảnh mới trượt vào từ bên cạnh, ảnh cũ trượt ra phía đối diện */
         const next = makeHeroSlide(b);
         next.style.transform = "translateX(" + dir * 100 + "%)";
         hero.insertBefore(next, hero.firstChild);
@@ -2622,7 +2619,6 @@ ${seeMoreHTML("khuyen-mai.html")}
         next.style.transform = "translateX(0)";
         old.style.transform = "translateX(" + -dir * 100 + "%)";
 
-        /* chữ: mờ đi rồi trượt vào theo cùng hướng */
         const content = hero.querySelector(".hero-content");
         content.style.transition = "opacity .3s ease, transform .3s ease";
         content.style.opacity = "0";

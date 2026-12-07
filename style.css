@@ -56,10 +56,11 @@ a {
   gap: 20px;
 }
 .logo {
-  font-size: 32px;
+  font-size: clamp(24px, 2.3vw, 32px);
   font-weight: 900;
   white-space: nowrap;
   letter-spacing: -1px;
+  flex-shrink: 0;
 }
 .logo span {
   color: var(--green);
@@ -67,10 +68,13 @@ a {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: clamp(12px, 2vw, 30px);
   font-family: "Times New Roman", Times, "Liberation Serif", serif;
-  font-size: 18px;
+  font-size: clamp(15px, 1.3vw, 18px);
   font-weight: bold;
+}
+.nav-menu a {
+  white-space: nowrap;
 }
 .nav-menu a:hover {
   color: var(--green);
@@ -96,7 +100,7 @@ a {
   height: 37px;
 }
 .search input {
-  width: 155px;
+  width: clamp(110px, 10.8vw, 155px);
   border: 0;
   background: transparent;
   padding: 0 14px;
@@ -989,12 +993,6 @@ footer a:hover {
   }
 }
 @media (max-width: 900px) {
-  .nav-menu {
-    gap: 12px;
-  }
-  .search input {
-    width: 100px;
-  }
   .hero {
     height: 400px;
   }
@@ -1019,24 +1017,6 @@ footer a:hover {
   .topbar {
     font-size: 9px;
     justify-content: center;
-  }
-  .navbar {
-    height: auto;
-    padding: 14px;
-    flex-wrap: wrap;
-  }
-  .logo {
-    font-size: 26px;
-  }
-  .nav-menu {
-    order: 3;
-    width: 100%;
-    justify-content: space-around;
-    font-size: 15px;
-    margin-top: 10px;
-  }
-  .nav-right {
-    gap: 10px;
   }
   .search {
     display: none;
@@ -1844,9 +1824,6 @@ a.category-item {
   .sec-banner .sb-right {
     display: none;
   }
-  .has-dd {
-    padding: 6px 0;
-  }
   .cat-strip {
     justify-content: flex-start;
   }
@@ -1939,26 +1916,25 @@ a.category-item {
   font-family: inherit;
 }
 
-/* =====================================================
-   BẢN CẬP NHẬT: banner trượt ngang + ảnh sản phẩm đầy đủ
-   ===================================================== */
 .hero-slide {
   position: absolute;
   inset: 0;
   z-index: 0;
   background-repeat: no-repeat;
-  background-position: 0 0, center 45%;
+  background-position:
+    0 0,
+    center 45%;
   background-size: auto, cover;
   will-change: transform;
 }
 @media (max-width: 600px) {
   .hero-slide {
-    background-position: 0 0, 58% center;
+    background-position:
+      0 0,
+      58% center;
   }
 }
 
-/* Khung ảnh giữ nguyên kích thước (3:4). Ảnh hiện ĐỦ, không cắt, không méo;
-   phần trống hai bên/trên dưới được lấp bằng chính ảnh đó làm mờ. */
 .p-img {
   background: #fff;
 }
@@ -1981,30 +1957,66 @@ a.category-item {
   object-fit: contain;
 }
 
-/* Menu gọn lại vừa màn hình nhỏ hơn (chữ lớn hơn nên cần co khoảng cách) */
-@media (min-width: 901px) and (max-width: 1150px) {
+@media (max-width: 1150px) {
+  .navbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 4% 6px;
+    row-gap: 4px;
+  }
   .logo {
-    font-size: 28px;
+    font-size: clamp(19px, 6.2vw, 28px);
+  }
+  .nav-right {
+    gap: 14px;
   }
   .nav-menu {
-    gap: 18px;
-    font-size: 16px;
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    gap: 14px;
+    font-size: clamp(14px, 2.5vw, 16px);
   }
-  .search input {
-    width: 110px;
+  .has-dd {
+    padding: 6px 0;
   }
 }
-@media (min-width: 601px) and (max-width: 900px) {
+@media (max-width: 600px) {
+  .navbar {
+    padding: 10px 14px 4px;
+  }
   .logo {
-    font-size: 26px;
+    font-size: clamp(19px, 6.2vw, 26px);
+  }
+  .nav-right {
+    gap: 10px;
   }
   .nav-menu {
-    gap: 12px;
+    justify-content: space-between;
+    gap: 22px;
     font-size: 15px;
+    width: calc(100% + 28px);
+    margin: 0 -14px;
+    padding: 0 32px 0 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 calc(100% - 28px),
+      transparent
+    );
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  .nav-menu::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-menu .has-dd:hover .dd-menu,
+  .nav-menu .has-dd:focus-within .dd-menu {
+    display: none;
   }
 }
 
-/* Link tới Portfolio ở chân trang */
 footer a.footer-portfolio {
   display: inline-block;
   margin-top: 14px;
