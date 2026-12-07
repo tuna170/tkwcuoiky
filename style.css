@@ -56,7 +56,7 @@ a {
   gap: 20px;
 }
 .logo {
-  font-size: 32px;
+  font-size: 22px;
   font-weight: 900;
   white-space: nowrap;
   letter-spacing: -1px;
@@ -69,7 +69,7 @@ a {
   align-items: center;
   gap: 30px;
   font-family: "Times New Roman", Times, "Liberation Serif", serif;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: bold;
 }
 .nav-menu a:hover {
@@ -1947,13 +1947,17 @@ a.category-item {
   inset: 0;
   z-index: 0;
   background-repeat: no-repeat;
-  background-position: 0 0, center 45%;
+  background-position:
+    0 0,
+    center 45%;
   background-size: auto, cover;
   will-change: transform;
 }
 @media (max-width: 600px) {
   .hero-slide {
-    background-position: 0 0, 58% center;
+    background-position:
+      0 0,
+      58% center;
   }
 }
 
